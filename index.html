@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>End-of-Month Test - Grade 5 (Global Success)</title>
+<style>
+:root{--b:#00A0E9;--r:#E3001B;--y:#FFD900;--ink:#12324a}
+*{box-sizing:border-box}
+body{margin:0;background:#00A0E9;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);padding-top:48px;min-height:100vh}
+.collar{position:fixed;top:0;left:0;right:0;height:30px;background:var(--r);z-index:60;box-shadow:0 3px 8px #0003}
+.bell{position:fixed;top:8px;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7a8,var(--y) 55%,#d9a800);border:3px solid #b88a00;z-index:61;box-shadow:0 3px 6px #0004}
+.bell:before{content:"";position:absolute;left:3px;right:3px;top:46%;height:3px;background:#b88a00}
+.bell:after{content:"";position:absolute;left:50%;top:62%;width:9px;height:9px;margin-left:-4.5px;background:#7a5a00;border-radius:50%}
+.fl{position:fixed;font-size:44px;opacity:.22;pointer-events:none;animation:fl 8s ease-in-out infinite alternate;z-index:0}
+@keyframes fl{from{transform:translate(0,0) rotate(-8deg)}to{transform:translate(34px,-46px) rotate(8deg)}}
+.wrap{max-width:900px;margin:auto;padding:14px;position:relative;z-index:1}
+.card{background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border:6px solid #fff;border-radius:26px;box-shadow:0 8px 24px #0004;padding:18px 22px;margin:16px 0}
+h1{margin:0;color:var(--b);font-size:28px;text-align:center}
+.sub{text-align:center;color:var(--r);font-weight:800;margin-top:4px}
+h2{font-size:18px;color:#fff;background:var(--b);display:inline-block;padding:6px 16px;border-radius:20px;margin:0 0 10px}
+.btn{background:var(--r);color:#fff;border:0;border-radius:30px;padding:10px 24px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #8f0010}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #8f0010}
+.btn.y{background:var(--y);color:#7a4a00;box-shadow:0 4px 0 #b39500}
+.btn.on{outline:4px solid var(--r)}
+.bar{position:sticky;top:38px;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:30px;padding:10px 18px}
+.timer{font-size:26px;font-weight:900;color:var(--b);font-variant-numeric:tabular-nums}
+.timer.blink{color:var(--r);animation:bk .7s infinite}
+@keyframes bk{50%{opacity:.2}}
+audio{width:100%;margin:6px 0 12px}
+.q{padding:10px 0;border-bottom:2px dashed #cfe8f7}.q:last-child{border:0}
+.qt{font-size:17px;margin-bottom:6px}
+.q img{display:block;max-width:300px;width:100%;border-radius:14px;margin:6px 0;border:3px solid #fff;box-shadow:0 2px 8px #0003}
+.opt{display:block;padding:8px 12px;margin:5px 0;border:2px solid #cfe8f7;border-radius:14px;cursor:pointer;background:#fff;font-size:17px}
+.opt:hover{border-color:var(--b)}
+.opt:has(input:checked){background:#d9f1ff;border-color:var(--b);font-weight:700}
+.opt input{margin-right:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.pic{background:#fff;border-radius:16px;padding:8px;border:3px solid #cfe8f7;text-align:center;position:relative}
+.pic img{width:100%;border-radius:10px}
+.tag{position:absolute;top:4px;left:4px;background:var(--b);color:#fff;border-radius:50%;width:28px;height:28px;line-height:28px;font-weight:800}
+.pic select{margin-top:6px;font-size:18px;padding:4px 10px;border-radius:10px;border:2px solid var(--b)}
+.bank{background:#fff8c2;border:3px dashed #d9a800;border-radius:14px;padding:8px;text-align:center;font-weight:800;margin-bottom:10px;word-spacing:14px}
+.pass{font-size:18px;line-height:2.1}
+.pass select{font-size:16px;padding:2px 6px;border:2px solid var(--b);border-radius:8px;background:#fff}
+.ans{min-height:46px;background:#fff;border:3px dashed var(--b);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{background:var(--y);color:#5a3b00;border:0;border-radius:12px;padding:7px 14px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #b39500}
+.tile.u{visibility:hidden}.ans .tile{background:#d9f1ff;color:var(--ink);box-shadow:0 3px 0 #8cc7e8}
+.rst{font-size:13px;padding:4px 14px;margin-top:6px}
+.hl{background:#FFD900;color:#e65100;font-weight:700;border-radius:3px}
+.mo{position:fixed;inset:0;background:#000a;z-index:100;display:flex;align-items:center;justify-content:center}
+.mo .card{max-width:420px;text-align:center}
+.hide{display:none!important}
+table{width:100%;border-collapse:collapse;margin:8px 0}
+th,td{padding:8px;border-bottom:1px solid #cfe8f7;text-align:left}th{background:var(--b);color:#fff}
+.pb{background:#e3f3fc;border-radius:10px;height:14px;overflow:hidden;min-width:90px}.pb i{display:block;height:100%;background:var(--b)}
+.g-M{color:#0a8a3a;font-weight:800}.g-N{color:#d98a00;font-weight:800}.g-W{color:var(--r);font-weight:800}
+.big{font-size:44px;font-weight:900;text-align:center;color:var(--r)}
+.tc{background:#fff8c2;border-left:6px solid var(--y);border-radius:12px;padding:10px 14px;line-height:1.6}
+.rv{border-left:6px solid #ccc;padding:8px 12px;margin:10px 0;background:#fff;border-radius:0 12px 12px 0}
+.rv.ok{border-color:#0a8a3a}.rv.no{border-color:var(--r)}
+.rv p{margin:4px 0}.rv .gg{color:#0a8a3a}.rv .rr{color:var(--r)}.rv .tr{background:#eef8ff;padding:4px 8px;border-radius:8px;font-style:italic}
+.rv ul{margin:2px 0;padding-left:20px}
+.cf{position:fixed;top:-20px;width:10px;height:14px;z-index:90;animation:cf linear forwards;pointer-events:none}
+@keyframes cf{to{transform:translateY(105vh) rotate(720deg)}}
+</style></head><body>
+<div class="collar"></div><div class="bell"></div>
+<span class="fl" style="left:4%;top:18%">🚁</span><span class="fl" style="right:5%;top:30%;animation-delay:-2s">🚪</span><span class="fl" style="left:8%;top:60%;animation-delay:-4s">🥞</span><span class="fl" style="right:10%;top:70%;animation-delay:-1s">☁️</span><span class="fl" style="left:45%;top:85%;animation-delay:-3s">⭐</span><span class="fl" style="right:35%;top:12%;animation-delay:-5s">☁️</span><span class="fl" style="left:25%;top:40%;animation-delay:-6s">⭐</span><span class="fl" style="right:3%;top:52%;animation-delay:-7s">🚁</span>
+<div class="wrap">
+<div class="card"><h1>End-of-Month Test - Grade 5 (Global Success)</h1><div class="sub">Teacher: Ms Mai Thuy</div></div>
+<div class="card" id="intro" style="text-align:center"><p style="font-size:18px">Time: 45 minutes &nbsp;|&nbsp; 28 questions<br>Listen carefully, choose or type your answers, then press <b>SUBMIT TEST</b>.</p><button class="btn" onclick="start()">START</button></div>
+<div id="exam" class="hide">
+<div class="card bar"><div class="timer" id="tm">45:00</div><button class="btn y" id="hb" onclick="toggleHL()">🖍️ Bật / Tắt tô sáng</button></div>
+<div id="secs"></div>
+<div style="text-align:center;margin:20px"><button class="btn" onclick="ask()">SUBMIT TEST</button></div>
+</div>
+<div id="res" class="hide"></div>
+</div>
+<div id="mo" class="mo hide"><div class="card"><h2>Submit?</h2><p id="mt"></p><button class="btn" onclick="submit()">YES, SUBMIT</button> <button class="btn y" onclick="mo.classList.add('hide')">KEEP WORKING</button></div></div>
+<script>
+const $=s=>document.querySelector(s),L='ABCD',mo=$('#mo');
+const A2='1__GS_Đề_1_bài_nghe_2.mp3',A3='1__GS_Đề_1_bài_nghe_3.mp3';
+const SK={ph:'Ngữ âm (Phonetics)',li:'Nghe hiểu (Listening)',re:'Đọc hiểu qua tranh (Reading)',vg:'Từ vựng - Ngữ pháp (Gap fill)',wr:'Viết câu (Sentence building)'};
+const P=(id,n,a,o,ok,bad)=>({id,n,sk:'ph',ty:'mcq',tx:'',opts:o[0],a,vi:{q:'Chọn từ có trọng âm chính rơi vào vị trí khác với các từ còn lại.',o:o[1],ok,bad}});
+const N=(k,n,t,tr,ok,bad)=>({id:'n_'+k,n:k,sk:'li',ty:'num',img:'bai2_'+k+'.png',a:String(n),vi:{q:t,tr,ok,bad}});
+const M=(id,n,sk,tx,opts,a,vi,img)=>({id,n,sk,ty:'mcq',tx,opts,a,img,vi});
+const G=(n,a,q,ok,bad)=>({id:'g'+n,n,sk:'vg',ty:'gap',a,vi:{q,ok,bad}});
+const O=(n,w,a,q,ok,bad)=>({id:'o'+n,n,sk:'wr',ty:'ord',w,a,vi:{q,ok,bad}});
+const secs=[
+{t:'I. Choose the word whose main stress is placed differently from others.',k:'mcq',items:[
+P('p1',1,0,[['friendly','above','upstairs'],['friendly /ˈfrɛndli/: thân thiện – nhấn âm 1','above /əˈbʌv/: ở phía trên – nhấn âm 2','upstairs /ˌʌpˈsteəz/: ở tầng trên – nhấn âm 2']],'friendly nhấn âm thứ nhất, hai từ còn lại nhấn âm thứ hai.','above và upstairs cùng nhấn âm 2 nên là nhóm giống nhau, không phải từ “khác”.'),
+P('p2',2,0,[['balloon','sandwich','dolphin'],['balloon /bəˈluːn/: bóng bay – nhấn âm 2','sandwich /ˈsændwɪtʃ/: bánh mì kẹp – nhấn âm 1','dolphin /ˈdɒlfɪn/: cá heo – nhấn âm 1']],'balloon nhấn âm thứ hai, hai từ còn lại nhấn âm thứ nhất.','sandwich và dolphin cùng nhấn âm 1 nên không phải từ khác biệt.'),
+P('p3',3,2,[['arrive','repeat','travel'],['arrive /əˈraɪv/: đến nơi – nhấn âm 2','repeat /rɪˈpiːt/: lặp lại – nhấn âm 2','travel /ˈtrævəl/: du lịch – nhấn âm 1']],'travel nhấn âm thứ nhất, hai từ còn lại nhấn âm thứ hai.','arrive và repeat cùng nhấn âm 2 (động từ có tiền tố a-, re-) nên không phải từ khác biệt.')]},
+{t:'II. Listen and number.',k:'num',au:A2,items:[
+N('a',1,'Tranh a: cậu bé chỉ vào cửa có biển “LỚP 5B”.','Girl: Ben, what class are you in? Boy: Class 5B.','“Class 5B” khớp với biển LỚP 5B → số 1.','Tranh này không nói về violin, nghề nghiệp, địa chỉ hay quốc tịch nên không thể là số 2–5.'),
+N('b',2,'Tranh b: cô bé chơi đàn violin.','Boy: Mary, what do you like doing in your free time? Girl: I like playing the violin.','Hội thoại 2 nhắc đến “playing the violin” → số 2.','Các hội thoại còn lại nói về lớp, nghề, địa chỉ, quốc tịch – không có violin.'),
+N('c',5,'Tranh c: cậu bé đứng cạnh lá cờ Malaysia.','Girl: Are you Chinese? Boy: No, I’m not. Girl: What’s your nationality? Boy: I’m Malaysian.','“I’m Malaysian” khớp với lá cờ Malaysia → số 5.','Bạn nam nói “No, I’m not” khi hỏi có phải người Trung Quốc – đừng chọn nhầm hội thoại khác.'),
+N('d',4,'Tranh d: bàn tay viết địa chỉ “95 Phố Huế”.','Teacher: Can you tell me your address? Girl: It’s 95 Hue Street, Miss.','Địa chỉ “95 Hue Street” khớp với tranh → số 4.','Số 1 cũng có “Class 5B” nhưng đó là lớp, không phải địa chỉ.'),
+N('e',3,'Tranh e: cậu bé mơ làm lính cứu hỏa.','Girl: Ben, what would you like to be in the future? Boy: I’d like to be a firefighter.','“firefighter” khớp với hình lính cứu hỏa trong bong bóng suy nghĩ → số 3.','Chỉ hội thoại 3 nói về nghề nghiệp tương lai.')]},
+{t:'III. Listen and choose the correct answers.',k:'mcq',au:A3,items:[
+M('l1',1,'li','What did Bill do yesterday?',['played the guitar','had a campfire and danced around it','planted trees'],0,{q:'Hôm qua Bill đã làm gì?',o:['chơi đàn ghi-ta','đốt lửa trại và nhảy quanh nó','trồng cây'],tr:'Girl: What did you do yesterday, Bill? Boy: We had a school trip. Girl: Wow, did you have a campfire and dance around it? Boy: No, I didn’t. I played the guitar.',ok:'Bill nói “I played the guitar”.',bad:'B sai vì Bill trả lời “No, I didn’t”; C (trồng cây) không được nhắc đến.'}),
+M('l2',2,'li','Where is the library?',['next to the music room','opposite the art room','next to the art room'],2,{q:'Thư viện ở đâu?',o:['bên cạnh phòng nhạc','đối diện phòng mỹ thuật','bên cạnh phòng mỹ thuật'],tr:'Boy: Lily, where is the library? Girl: It’s on the third floor next to the art room.',ok:'“next to the art room” = bên cạnh phòng mỹ thuật.',bad:'A sai phòng (music room); B sai giới từ (opposite = đối diện, bài nghe nói next to).'}),
+M('l3',3,'li','What is Lan’s mother’s job?',['teacher','reporter','gardener'],1,{q:'Mẹ của Lan làm nghề gì?',o:['giáo viên','phóng viên','người làm vườn'],tr:'Boy: Lan, what does your mother do? Girl: She’s a reporter. She reports the news.',ok:'Lan nói “She’s a reporter” (phóng viên, đưa tin tức).',bad:'teacher và gardener không được nhắc đến trong hội thoại.'}),
+M('l4',4,'li','Where is the Malaysian boy now?',['on the third floor','on the second floor','on the ground floor'],1,{q:'Cậu bé người Malaysia hiện đang ở đâu?',o:['ở tầng ba','ở tầng hai','ở tầng trệt'],tr:'Girl: David, I’m looking for Mali. He isn’t in the gym on the ground floor. Boy: Mali from Malaysia? I think he’s in the library on the second floor.',ok:'David nói cậu ấy ở thư viện “on the second floor”.',bad:'Tầng trệt là nơi cậu ấy KHÔNG ở (“isn’t in the gym on the ground floor”); tầng ba là vị trí thư viện ở câu 2, không liên quan.'}),
+M('l5',5,'li','What’s Mai’s address?',['sixty-two Quang Trung street','sixty Quang Trung street','sixteen Quang Trung street'],0,{q:'Địa chỉ của Mai là gì?',o:['số 62 đường Quang Trung','số 60 đường Quang Trung','số 16 đường Quang Trung'],tr:'Boy: Where do you live, Mai? Girl: I live at sixty-two Quang Trung Street.',ok:'Mai nói “sixty-two” = 62.',bad:'sixty (60) thiếu số 2; sixteen (16) dễ nhầm âm với sixty – hãy nghe kỹ đuôi -teen và -ty.'})]},
+{t:'IV. Look, read and choose the correct sentences.',k:'mcq',items:[
+M('r1',1,'re','',['He has two dogs.','He has one dog.','He has two cats.'],0,{q:'Tranh: chàng trai dắt hai chú chó đi dạo trong công viên.',o:['Anh ấy có 2 chú chó.','Anh ấy có 1 chú chó.','Anh ấy có 2 chú mèo.'],ok:'Trong tranh có 2 chú chó.',bad:'B sai số lượng (1 con); C sai con vật (mèo).'},'bai4_1.png'),
+M('r2',2,'re','',['Her favourite food is pizza.','Her favourite food is fish.','Her favourite food is chicken.'],0,{q:'Tranh: cô bé đang ăn bánh pizza.',o:['Món ăn yêu thích của cô ấy là pizza.','… là cá.','… là gà.'],ok:'Tranh vẽ pizza.',bad:'fish và chicken không xuất hiện trong tranh.'},'bai4_2.png'),
+M('r3',3,'re','',['She walks in the garden in her free time.','She grows flowers in her free time.','She doesn’t like planting flowers.'],1,{q:'Tranh: cô bé đang trồng hoa trong vườn.',o:['Cô ấy đi dạo trong vườn lúc rảnh.','Cô ấy trồng hoa lúc rảnh.','Cô ấy không thích trồng hoa.'],ok:'Hành động trong tranh là trồng hoa → grows flowers.',bad:'A: cô bé không đi dạo; C: nội dung phủ định, trái với tranh.'},'bai4_3.png'),
+M('r4',4,'re','',['She’s friendly.','She’s clever.','She’s helpful.'],2,{q:'Tranh: cô bé giúp mẹ nấu ăn.',o:['Cô ấy thân thiện.','Cô ấy thông minh.','Cô ấy hay giúp đỡ người khác.'],ok:'Giúp mẹ nấu ăn thể hiện tính cách helpful.',bad:'Tranh không thể hiện sự thân thiện (friendly) hay thông minh (clever).'},'bai4_4.png'),
+M('r5',5,'re','',['She often plays table tennis in her free time.','She grows flowers in her free time.','She doesn’t enjoy table tennis.'],0,{q:'Tranh: cô bé đang chơi bóng bàn.',o:['Cô ấy thường chơi bóng bàn lúc rảnh.','Cô ấy trồng hoa lúc rảnh.','Cô ấy không thích bóng bàn.'],ok:'Tranh vẽ bóng bàn, câu A mô tả đúng (she + plays).',bad:'B là hành động của tranh 3; C phủ định, trái với tranh.'},'bai4_5.png')]},
+{t:'V. Read and fill in each gap with one word. There is ONE extra word.',k:'gap',bank:['growing','because','walk','favourite','town','yourself'],items:[
+G(1,'town','Tôi sống ở một ___ nhỏ ở Úc.','Sau tính từ small cần một danh từ chỉ nơi chốn: town (thị trấn).','growing, because, favourite, yourself không phải danh từ chỉ nơi chốn; walk là danh từ nhưng không hợp nghĩa “sống ở một cuộc đi dạo”.'),
+G(2,'walk','Tôi thích ra ngoài, đặc biệt là đi ___ trong công viên.','Cụm go for a walk = đi dạo.','town đã dùng ở câu 1; growing/because/favourite/yourself không tạo thành cụm “go for a …”.'),
+G(3,'because','Tôi muốn làm bác sĩ ___ tôi muốn giúp đỡ mọi người.','Cần liên từ chỉ lý do nối hai mệnh đề: because (bởi vì).','Các từ còn lại không phải liên từ.'),
+G(4,'favourite','Con vật ___ của tôi là chó.','Trước danh từ animal cần tính từ: favourite (yêu thích).','town/walk là danh từ, growing là V-ing, because là liên từ – không bổ nghĩa được cho animal.'),
+G(5,'growing','Lúc rảnh, tôi thích ___ hoa trong vườn.','Cấu trúc enjoy + V-ing: enjoy growing flowers = thích trồng hoa.','walk (động từ nguyên mẫu) sai cấu trúc; yourself là từ thừa.')],
+pass:'Dear penfriend,<br>My name’s Ben. I live in a small {g1} in Australia. I love being outside, especially going for a {g2} in the park. I want to be a doctor {g3} I want to help people when they don\'t feel well. My {g4} animal is a dog. I have a nice dog, Max, and I take good care of him. In my free time, I enjoy {g5} flowers in the garden. It helps me relax after a busy day. What about you? What are your hobbies?<br>Write to me soon.<br>Best,<br>Ben'},
+{t:'VI. Make full sentences, using the clues below. DO NOT change the given words.',k:'ord',items:[
+O(1,['library','books','She','in','is','the','reading'],'She is reading books in the library','Cô ấy đang đọc sách trong thư viện.','Hiện tại tiếp diễn: S + is + V-ing + giới từ + nơi chốn.','Thường sai: quên is, hoặc thiếu the / in.'),
+O(2,['pencils','There','the','five','beside','book','are'],'There are five pencils beside the book','Có 5 cái bút chì bên cạnh quyển sách.','There are + số + danh từ số nhiều + giới từ + nơi chốn.','Thường sai: dùng There is với pencils (số nhiều) hoặc quên the.'),
+O(3,['sport','His','is','favourite','tennis','table'],'His favourite sport is table tennis','Môn thể thao yêu thích của cậu ấy là bóng bàn.','Cấu trúc: His + favourite + N + is + N.','Thường sai: đặt favourite sai vị trí hoặc quên is.'),
+O(4,['piano','plays','She','weekends','the','always','on'],'She always plays the piano on weekends','Cô ấy luôn chơi piano vào cuối tuần.','Hiện tại đơn: S + trạng từ tần suất + V-s + the piano + on weekends.','Thường sai: đặt always sau động từ, quên the trước piano hoặc on.'),
+O(5,['father','helps','the','He','Sundays','flowers','water','his','on'],'He helps his father water the flowers on Sundays','Anh ấy giúp bố tưới hoa vào các ngày Chủ Nhật.','Cấu trúc: help + O + V nguyên mẫu (helps his father water).','Thường sai: viết waters (thêm -s) sau father, hoặc quên his / the / on.')]}
+];
+const items=secs.flatMap(s=>s.items),st={};
+const dr=i=>i.img&&i.ty==='mcq'?`<img src="${i.img}" alt="">`:'';
+function build(){
+let h='';
+secs.forEach(s=>{
+h+=`<div class="card"><h2>${s.t}</h2>`;
+if(s.au)h+=`<audio controls preload="auto" src="${s.au}"></audio>`;
+if(s.k==='mcq')h+=s.items.map(i=>`<div class="q"><div class="qt"><b>${i.n}.</b> ${i.tx||''}</div>${dr(i)}${i.opts.map((o,k)=>`<label class="opt"><input type="radio" name="${i.id}" value="${k}"><b>${L[k]}.</b> ${o}</label>`).join('')}</div>`).join('');
+if(s.k==='num')h+=`<div class="grid"><div class="pic"><span class="tag">f</span><img src="bai2_f.png" alt=""><div><b>Example: 0</b></div></div>`+s.items.map(i=>`<div class="pic"><span class="tag">${i.n}</span><img src="${i.img}" alt=""><select data-id="${i.id}"><option value="">—</option>${[1,2,3,4,5].map(x=>`<option>${x}</option>`).join('')}</select></div>`).join('')+'</div>';
+if(s.k==='gap'){const sel=n=>`<select data-id="g${n}"><option value="">(${n})</option>${s.bank.map(w=>`<option>${w}</option>`).join('')}</select>`;
+h+=`<div class="bank">${s.bank.join(' &nbsp; ')}</div><div class="pass">${s.pass.replace(/\{g(\d)\}/g,(m,n)=>sel(n))}</div>`}
+if(s.k==='ord')h+=s.items.map(i=>`<div class="q"><div class="qt"><b>${i.n}.</b> Click the words to make a sentence.</div><div class="ans" id="a_${i.id}"></div><div class="tiles" id="t_${i.id}"></div><button class="btn y rst" onclick="rs('${i.id}')">Reset</button></div>`).join('');
+h+='</div>'});
+$('#secs').innerHTML=h;
+items.filter(i=>i.ty==='ord').forEach(i=>{st[i.id]=[];drO(i.id)});
+}
+const byId=id=>items.find(i=>i.id===id);
+function drO(id){const i=byId(id),c=st[id];
+$('#a_'+id).innerHTML=c.map((x,p)=>`<button class="tile" onclick="pop('${id}',${p})">${i.w[x]}</button>`).join('');
+$('#t_'+id).innerHTML=i.w.map((w,x)=>`<button class="tile ${c.includes(x)?'u':''}" onclick="pk('${id}',${x})">${w}</button>`).join('')}
+function pk(id,x){st[id].push(x);drO(id)}
+function pop(id,p){st[id].splice(p,1);drO(id)}
+function rs(id){st[id]=[];drO(id)}
+document.addEventListener('change',e=>{const t=e.target;
+if(t.type==='radio')st[t.name]=+t.value;else if(t.dataset&&t.dataset.id)st[t.dataset.id]=t.value});
+let hl=false;
+function toggleHL(){hl=!hl;$('#hb').classList.toggle('on',hl)}
+function mark(){if(!hl)return;const s=getSelection();if(!s.rangeCount||s.isCollapsed)return;const r=s.getRangeAt(0);
+if(!$('#exam').contains(r.commonAncestorContainer))return;
+try{const sp=document.createElement('span');sp.className='hl';r.surroundContents(sp)}catch(e){document.execCommand('hiliteColor',false,'#FFD900')}
+s.removeAllRanges()}
+document.addEventListener('mouseup',mark);document.addEventListener('touchend',()=>setTimeout(mark,50));
+let left=2700,tick,done=false;
+function start(){$('#intro').classList.add('hide');$('#exam').classList.remove('hide');build();
+tick=setInterval(()=>{left--;const m=String(Math.floor(left/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');
+$('#tm').textContent=m+':'+s;$('#tm').classList.toggle('blink',left<300);if(left<=0)submit()},1000)}
+function ok(i){const v=st[i.id];
+if(i.ty==='ord')return v.map(x=>i.w[x]).join(' ').toLowerCase()===i.a.toLowerCase();
+if(i.ty==='gap')return (v||'').toLowerCase()===i.a.toLowerCase();
+return v===i.a}
+function mine(i){const v=st[i.id];
+if(i.ty==='mcq')return v===undefined?'(no answer)':L[v]+'. '+i.opts[v];
+if(i.ty==='ord')return v.length?v.map(x=>i.w[x]).join(' '):'(no answer)';
+return v||'(no answer)'}
+function right(i){return i.ty==='mcq'?L[i.a]+'. '+i.opts[i.a]:i.ty==='ord'?i.a+'.':i.a}
+function ask(){const un=items.filter(i=>i.ty==='ord'?!st[i.id].length:st[i.id]===undefined||st[i.id]==='').length;
+$('#mt').textContent=un?`You still have ${un} unanswered question(s). Submit anyway?`:'Are you sure you want to submit your test?';mo.classList.remove('hide')}
+function snd(p){try{const c=new(window.AudioContext||window.webkitAudioContext)(),t=c.currentTime;
+const tn=(f,s,d,ty,v)=>{const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t+s);g.gain.exponentialRampToValueAtTime(.001,t+s+d);o.connect(g);g.connect(c.destination);o.start(t+s);o.stop(t+s+d)};
+if(p){tn(880,0,.6,'sine',.35);tn(1320,.18,1,'sine',.3)}else{tn(120,0,.5,'sawtooth',.3);tn(90,.45,.8,'sawtooth',.3)}}catch(e){}}
+function conf(){const cs=['#00A0E9','#E3001B','#FFD900','#fff'];for(let i=0;i<90;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=cs[i%4];d.style.animationDuration=(2+Math.random()*3)+'s';d.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),7000)}}
+const TIP={ph:'Em còn nhầm trọng âm. Hãy dùng “Máy phiên dịch Doraemon” của riêng mình: mở từ điển Cambridge/Oxford, nghe từng từ 2–3 lần rồi đánh dấu ˈ lên âm tiết nhấn. Mẹo: tính từ/danh từ 2 âm tiết thường nhấn âm 1 (friendly, travel, dolphin), còn động từ thường nhấn âm 2 (arrive, repeat).',
+li:'Phần nghe là điểm yếu nhất của em. Hãy đeo “Tai nghe thần kỳ”: đọc trước câu hỏi, gạch chân từ khóa (số, nơi chốn, nghề nghiệp, No/Not), nghe 2 lần, và cẩn thận “bẫy” – người nói có thể nhắc nhiều đáp án nhưng chỉ có một đáp án đúng. Luyện phân biệt số -teen / -ty (sixteen – sixty) mỗi ngày nhé!',
+re:'Phần nhìn tranh đọc câu còn yếu. Hãy dùng “Cửa thần kỳ”: bước qua cánh cửa vào bức tranh, đếm số lượng, xem ai đang làm gì, rồi mới đọc từng câu và loại đáp án sai (số lượng, con vật, câu phủ định).',
+vg:'Phần điền từ chưa chắc tay. Trước khi chọn, hãy xác định ô trống cần loại từ gì (danh từ, tính từ, liên từ, V-ing). Học thuộc: go for a walk, enjoy + V-ing, because + mệnh đề, favourite + danh từ. Em hãy làm thêm với “Bánh rán trí nhớ” – mỗi ngày 5 cụm!',
+wr:'Phần viết câu cần luyện thêm. Hãy nhớ các công thức “bảo bối”: S + is + V-ing; There are + số + N-s; S + always + V-s; help + O + V. Đừng quên mạo từ the và giới từ in / on / beside. Mỗi ngày viết 3 câu bằng “Chong chóng tre” nhé!'};
+function submit(){if(done)return;done=true;clearInterval(tick);mo.classList.add('hide');
+const sc={};let tot=0;
+items.forEach(i=>{const r=ok(i);i.r=r;sc[i.sk]=sc[i.sk]||{k:0,n:0};sc[i.sk].n++;if(r){sc[i.sk].k++;tot++}});
+const n=items.length,pct=Math.round(tot/n*100),pass=pct>=50;
+const rows=Object.keys(sc).map(k=>{const p=Math.round(sc[k].k/sc[k].n*100),g=p>=80?['Mastered','g-M']:p>=50?['Needs Practice','g-N']:['Weakness','g-W'];
+return `<tr><td>${SK[k]}</td><td>${sc[k].k}/${sc[k].n}</td><td><div class="pb"><i style="width:${p}%"></i></div>${p}%</td><td class="${g[1]}">${g[0]}</td></tr>`}).join('');
+const ks=Object.keys(sc).sort((a,b)=>sc[a].k/sc[a].n-sc[b].k/sc[b].n),wk=ks[0];
+const intro=pct>=80?'Giỏi quá, em xứng đáng nhận bảo bối của Doraemon! 🎉':pct>=50?'Em làm khá tốt rồi, cố gắng thêm một chút nữa là chạm tới “bảo bối” nhé! 💪':'Đừng buồn nhé, Nobita cũng từng làm sai rất nhiều lần trước khi giỏi lên! 🌟';
+const cm=sc[wk].k===sc[wk].n?'Em đã làm đúng toàn bộ – cô rất tự hào! Hãy giữ nhịp luyện tập đều đặn để không quên kiến thức nhé.':TIP[wk];
+const rv=secs.map(s=>`<h2>${s.t.split('.')[0]}</h2>`+s.items.map(i=>{const v=i.vi;
+return `<div class="rv ${i.r?'ok':'no'}"><p><b>${i.r?'✔️':'✖️'} Question ${s.t.split('.')[0]}.${i.n}</b> — Your answer: <b>${mine(i)}</b>${i.r?'':` | Correct: <b>${right(i)}</b>`}</p>
+${i.img?`<img src="${i.img}" alt="" style="max-width:180px;border-radius:10px">`:''}
+<p>📖 <b>Dịch / Ngữ cảnh:</b> ${i.ty==='mcq'&&i.tx?i.tx+' – ':''}${v.q}</p>
+${v.o?'<ul>'+v.o.map((x,k)=>`<li><b>${L[k]}.</b> ${x}</li>`).join('')+'</ul>':''}
+${v.tr?`<p class="tr">🎧 Transcript: ${v.tr}</p>`:''}
+${i.ty==='ord'?`<p>🔤 Dịch: ${v.q}</p>`:''}
+<p class="gg">✅ <b>Vì sao đúng:</b> ${v.ok}</p><p class="rr">❌ <b>Tránh bẫy:</b> ${v.bad}</p></div>`}).join('')).join('');
+$('#exam').classList.add('hide');const r=$('#res');r.classList.remove('hide');
+r.innerHTML=`<div class="card"><h2>SCORE REPORT</h2><div class="big">${tot}/${n}</div><p style="text-align:center;font-weight:800">${pct}% — ${pass?'PASSED 🎉':'KEEP TRYING 💪'}</p>
+<table><tr><th>Kỹ năng</th><th>Đúng</th><th>Tỷ lệ</th><th>Xếp loại</th></tr>${rows}</table></div>
+<div class="card"><h2>Nhận xét của giáo viên</h2><div class="tc"><p>${intro}</p><p>${cm}</p></div></div>
+<div class="card"><h2>Giải thích chi tiết</h2>${rv}<div style="text-align:center"><button class="btn" onclick="location.reload()">TRY AGAIN</button></div></div>`;
+scrollTo(0,0);snd(pass);conf()}
+</script></body></html>
